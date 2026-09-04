@@ -1,0 +1,66 @@
+---
+import { work, misc } from '../data/content';
+import ProjectEntry from './ProjectEntry.astro';
+import T from './T.astro';
+
+const flat = work.flatMap((group) => group.projects.map((project) => ({ group, project })));
+---
+
+<section class="work">
+  <div class="container">
+    <p class="eyebrow" data-reveal><T es={misc.projectsEyebrow.es} en={misc.projectsEyebrow.en} /></p>
+
+    <div class="work__filters" data-reveal>
+      <button type="button" class="work__filter is-active" data-filter="all">
+        <T es="Todos" en="All" />
+      </button>
+      {work.map((group) => (
+        <button type="button" class="work__filter" data-filter={group.id}>
+          <T es={group.title.es} en={group.title.en} />
+        </button>
+      ))}
+    </div>
+
+    <div class="work__entries" data-reveal-group>
+      {flat.map(({ group, project }, i) => (
+        <ProjectEntry project={project} index={i} accent={group.accent} category={group.id} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work__filters {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .work__filter {
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .work__filter:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .work__filter.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .work__entries {
+    margin-top: 0.5rem;
+  }
+</style>

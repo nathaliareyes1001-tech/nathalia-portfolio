@@ -1,0 +1,97 @@
+---
+import { profile, nav } from '../data/content';
+import T from './T.astro';
+---
+
+<section id="hero" class="hero snap-section">
+  <div class="container hero__stack">
+    <div class="hero__text">
+      <h1 class="hero__name hero__in" style="--d:0">{profile.name}</h1>
+      <p class="hero__role hero__in" style="--d:1"><T es={profile.role.es} en={profile.role.en} /></p>
+    </div>
+
+    <nav class="hero__tabs hero__in" style="--d:2" aria-label="Secciones principales">
+      <a href="#about" data-view-link="home" data-anchor="about"><T es={nav.about.es} en={nav.about.en} /></a>
+      <a href="#experience" data-view-link="experience"><T es={nav.experience.es} en={nav.experience.en} /></a>
+      <a href="#work" data-view-link="work"><T es={nav.work.es} en={nav.work.en} /></a>
+      <a href="#contact" data-view-link="contact"><T es={nav.contact.es} en={nav.contact.en} /></a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--red);
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--nav-h));
+    padding-top: var(--nav-h);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 8vw, 6rem);
+  }
+
+  .hero__text {
+    text-align: left;
+  }
+
+  .hero__name {
+    font-size: clamp(3rem, 1.5rem + 10vw, 10rem);
+    text-transform: uppercase;
+    color: var(--paper);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__role {
+    margin-top: 1.5rem;
+    font-size: clamp(1.15rem, 1rem + 1.4vw, 1.9rem);
+    font-weight: 600;
+    color: var(--paper);
+    max-width: 28ch;
+  }
+
+  .hero__tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(0.6rem, 2vw, 1rem);
+  }
+
+  .hero__tabs a {
+    padding: 0.75rem 1.6rem;
+    border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
+    border-radius: 999px;
+    color: var(--paper);
+    font-weight: 600;
+    font-size: var(--step--1);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hero__tabs a:hover {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  /* Single orchestrated entrance sequence */
+  .hero__in {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--d) * 90ms);
+  }
+
+  @keyframes hero-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__in { animation: none; opacity: 1; transform: none; }
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import { about, profile } from '../data/content';
+import T from './T.astro';
+---
+
+<section id="about" class="section about snap-section">
+  <div class="container about__grid">
+    <div class="about__portrait-wrap" data-reveal="left">
+      <div class="about__portrait">
+        <div class="about__portrait-inner">
+          <img src={profile.photo.src} alt={profile.name} width={profile.photo.width} height={profile.photo.height} />
+        </div>
+        {about.tags.map((t) => (
+          <span class={`about__tag about__tag--${t.pos}`}><T es={t.label.es} en={t.label.en} /></span>
+        ))}
+      </div>
+    </div>
+
+    <div class="about__content">
+      <div class="about__intro" data-reveal="right">
+        <p class="eyebrow"><T es={about.kicker.es} en={about.kicker.en} /></p>
+        <h2 class="about__heading"><T es={about.heading.es} en={about.heading.en} /></h2>
+      </div>
+
+      <div class="about__body" data-reveal="right" style="--reveal-d: 1">
+        {about.paragraphs.map((p) => (
+          <p class="about__paragraph"><T es={p.es} en={p.en} /></p>
+        ))}
+
+        <div class="about__focus">
+          <p class="about__focus-label">
+            <T es="Áreas de enfoque" en="Areas of focus" />
+          </p>
+          <ul class="about__tags">
+            {about.focus.map((f) => (
+              <li><T es={f.es} en={f.en} /></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <ul class="about__stats" data-reveal-group>
+        {about.stats.map((s, i) => (
+          <li data-reveal="scale" style={`--reveal-d:${i}`}>
+            <span class="about__stat-value">{s.value}</span>
+            <span class="about__stat-label"><T es={s.label.es} en={s.label.en} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .about__portrait-wrap {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .about__portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+
+  .about__portrait-inner {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--paper-alt);
+  }
+
+  .about__portrait-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.02);
+  }
+
+  .about__tag {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: var(--step--1);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--red);
+  }
+
+  .about__tag--top-left { top: -1rem; left: -1.5rem; transform: rotate(-4deg); }
+  .about__tag--top-right { top: 1.5rem; right: -2rem; transform: rotate(3deg); }
+  .about__tag--mid-left { top: 45%; left: -2.25rem; transform: rotate(-2deg); }
+  .about__tag--bottom-right { bottom: 3rem; right: -2.25rem; transform: rotate(4deg); }
+  .about__tag--bottom-left { bottom: -1rem; left: -1rem; transform: rotate(-3deg); }
+
+  .about__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .about__heading {
+    font-size: var(--step-3);
+    margin-top: 0.75rem;
+    max-width: 16ch;
+  }
+
+  .about__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 58ch;
+  }
+
+  .about__paragraph {
+    color: var(--ink-soft);
+  }
+
+  .about__paragraph:first-of-type {
+    color: var(--ink);
+    font-size: var(--step-1);
+  }
+
+  .about__focus {
+    margin-top: 0.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about__focus-label {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-bottom: 0.9rem;
+  }
+
+  .about__tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .about__tags li {
+    font-size: var(--step--1);
+    padding: 0.35rem 0.15rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .about__stats {
+    list-style: none;
+    margin: 0;
+    padding: 1.75rem 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+
+  .about__stat-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .about__stat-label {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-top: 0.5rem;
+    max-width: 22ch;
+  }
+
+  @media (max-width: 56rem) {
+    .about__grid { grid-template-columns: 1fr; }
+    .about__portrait-wrap { position: static; max-width: 20rem; }
+    .about__tag { display: none; }
+    .about__stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 30rem) {
+    .about__stats { grid-template-columns: 1fr; }
+  }
+</style>

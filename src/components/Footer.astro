@@ -1,0 +1,51 @@
+---
+import { nav } from '../data/content';
+import T from './T.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <nav class="footer__nav" aria-label="Secciones">
+      <a href="#hero" data-view-link="home" data-anchor="hero">Nathalia Reyes</a>
+      <a href="#about" data-view-link="home" data-anchor="about"><T es={nav.about.es} en={nav.about.en} /></a>
+      <a href="#experience" data-view-link="experience"><T es={nav.experience.es} en={nav.experience.en} /></a>
+      <a href="#work" data-view-link="work"><T es={nav.work.es} en={nav.work.en} /></a>
+      <a href="#contact" data-view-link="contact"><T es={nav.contact.es} en={nav.contact.en} /></a>
+    </nav>
+    <p class="footer__meta">© {year} Nathalia Reyes Echeverry</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: 1.75rem;
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .footer__nav a {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .footer__nav a:hover {
+    color: var(--red);
+  }
+
+  .footer__meta {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+</style>

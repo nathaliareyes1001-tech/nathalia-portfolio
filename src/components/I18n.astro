@@ -1,0 +1,75 @@
+---
+---
+
+<script>
+  type Lang = 'es' | 'en';
+
+  function getStoredLang(): Lang | null {
+    try {
+      const v = localStorage.getItem('lang');
+      return v === 'es' || v === 'en' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function detectLang(): Lang {
+    const stored = getStoredLang();
+    if (stored) return stored;
+    const nav = navigator.language || (navigator as any).userLanguage || '';
+    return nav.toLowerCase().startsWith('en') ? 'en' : 'es';
+  }
+
+  function applyLang(lang: Lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('data-lang', lang);
+
+    document.querySelectorAll<HTMLElement>('.i18n').forEach((el) => {
+      const text = lang === 'en' ? el.dataset.en : el.dataset.es;
+      if (text !== undefined) el.textContent = text;
+    });
+
+    const titleEl = document.querySelector<HTMLElement>('[data-i18n-title]');
+    if (titleEl) {
+      const t = lang === 'en' ? titleEl.dataset.titleEn : titleEl.dataset.titleEs;
+      if (t) document.title = t;
+    }
+    const descEl = document.querySelector<HTMLMetaElement>('meta[name="description"][data-i18n-desc]');
+    if (descEl) {
+      const d = lang === 'en' ? descEl.dataset.descEn : descEl.dataset.descEs;
+      if (d) descEl.setAttribute('content', d);
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-lang-option]').forEach((btn) => {
+      const isActive = btn.dataset.langOption === lang;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  function setLang(lang: Lang) {
+    try {
+      localStorage.setItem('lang', lang);
+    } catch {
+      /* ignore */
+    }
+    applyLang(lang);
+  }
+
+  function init() {
+    applyLang(detectLang());
+
+    document.querySelectorAll<HTMLElement>('[data-lang-option]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.langOption as Lang;
+        setLang(lang);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>

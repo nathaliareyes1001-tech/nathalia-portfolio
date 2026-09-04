@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Clients from '../components/Clients.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import WorkSection from '../components/WorkSection.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import I18n from '../components/I18n.astro';
+import Views from '../components/Views.astro';
+import WorkInteractions from '../components/WorkInteractions.astro';
+---
+
+<Layout>
+  <Nav />
+  <main>
+    <div data-view-panel="home">
+      <Hero />
+      <Clients />
+      <About />
+    </div>
+
+    <div data-view-panel="experience" class="section" hidden>
+      <Experience />
+    </div>
+
+    <div data-view-panel="work" class="section" hidden>
+      <WorkSection />
+    </div>
+
+    <div data-view-panel="contact" class="section" hidden>
+      <Contact />
+    </div>
+  </main>
+  <Footer />
+  <ScrollReveal />
+  <I18n />
+  <Views />
+  <WorkInteractions />
+</Layout>

@@ -1,0 +1,409 @@
+---
+import type { Project, Accent } from '../data/content';
+import { misc } from '../data/content';
+import T from './T.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+  accent: Accent;
+  category: string;
+}
+
+const { project, index, accent, category } = Astro.props;
+const num = String(index + 1).padStart(2, '0');
+const reverse = index % 2 === 1;
+---
+
+<article class:list={['entry', `accent-${accent}`, { 'entry--reverse': reverse }]} data-category-item data-category={category} data-reveal="scale">
+  <div class="entry__media">
+    <div class="entry__frame">
+      {project.image ? (
+        <img src={project.image.src} alt={project.title} width={project.image.width} height={project.image.height} loading="lazy" />
+      ) : (
+        <div class="entry__fallback" aria-hidden="true">
+          <span class="entry__fallback-mark">{project.title.slice(0, 1)}</span>
+        </div>
+      )}
+      <span class="entry__badge"><T es={project.tag.es} en={project.tag.en} /></span>
+    </div>
+    <span class="entry__num">{num}</span>
+  </div>
+
+  <div class="entry__body">
+    <p class="entry__category"><T es={project.category.es} en={project.category.en} /></p>
+    <h4 class="entry__title">{project.title}</h4>
+    <p class="entry__summary"><T es={project.summary.es} en={project.summary.en} /></p>
+
+    {project.role && (
+      <p class="entry__role">
+        <span class="entry__role-label"><T es="Mi rol" en="My role" /></span>
+        <T es={project.role.es} en={project.role.en} />
+      </p>
+    )}
+
+    <p class="entry__meta"><T es={project.meta.es} en={project.meta.en} /></p>
+
+    {project.metrics && (
+      <ul class="entry__metrics">
+        {project.metrics.map((m) => (
+          <li>
+            <span class="entry__metric-value">{m.value}</span>
+            <span class="entry__metric-label"><T es={m.label.es} en={m.label.en} /></span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {project.links && (
+      <ul class="entry__links">
+        {project.links.map((l) => (
+          <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></li>
+        ))}
+      </ul>
+    )}
+
+    {project.detail && (
+      <details class="entry__details">
+        <summary><T es={misc.seeDetails.es} en={misc.seeDetails.en} /></summary>
+        <p><T es={project.detail.es} en={project.detail.en} /></p>
+        {project.detailTags && (
+          <ul class="entry__detail-tags">
+            {project.detailTags.map((t) => <li><T es={t.es} en={t.en} /></li>)}
+          </ul>
+        )}
+      </details>
+    )}
+
+    {project.includes && (
+      <div class="entry__includes">
+        <p class="entry__includes-label"><T es={misc.whatItIncluded.es} en={misc.whatItIncluded.en} /></p>
+        <div class="entry__includes-rows">
+          {project.includes.map((row) => (
+            <details class={`includes-row accent-${row.accent}`}>
+              <summary>
+                <span class="includes-row__bar" aria-hidden="true"></span>
+                <span class="includes-row__label"><T es={row.label.es} en={row.label.en} /></span>
+                <span class="includes-row__count">{row.items.length}</span>
+                <span class="includes-row__chevron" aria-hidden="true">+</span>
+              </summary>
+              <ul class="includes-row__items">
+                {row.items.map((item) => <li><T es={item.es} en={item.en} /></li>)}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+    padding-block: clamp(3rem, 7vw, 5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .entry[hidden] {
+    display: none;
+  }
+
+  .entry--reverse .entry__media {
+    order: 2;
+  }
+
+  .entry__media {
+    position: relative;
+  }
+
+  .entry__frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--paper-alt);
+  }
+
+  .entry__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .entry__media:hover .entry__frame img {
+    transform: scale(1.06);
+  }
+
+  .entry__fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent, var(--ink));
+  }
+
+  .entry__fallback-mark {
+    font-size: clamp(4.5rem, 11vw, 7.5rem);
+    font-weight: 700;
+    color: color-mix(in srgb, var(--paper) 88%, transparent);
+    line-height: 1;
+  }
+
+  .entry__badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: var(--step--1);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+  }
+
+  .entry__num {
+    position: absolute;
+    top: -1rem;
+    left: -1rem;
+    z-index: 2;
+    width: 3.1rem;
+    height: 3.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--step-1);
+    background: var(--accent, var(--red));
+    color: var(--paper);
+    border-radius: 50%;
+    box-shadow: 4px 4px 0 var(--line-strong);
+  }
+
+  .entry__body {
+    padding-top: 0.25rem;
+  }
+
+  .entry__category {
+    font-size: var(--step--1);
+    color: var(--accent, var(--red));
+    font-weight: 600;
+  }
+
+  .entry__title {
+    font-size: var(--step-2);
+    margin-top: 0.4rem;
+  }
+
+  .entry__summary {
+    max-width: 46ch;
+    color: var(--ink-soft);
+    margin-top: 1.1rem;
+  }
+
+  .entry__role {
+    max-width: 46ch;
+    color: var(--ink);
+    margin-top: 1rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--accent, var(--red));
+  }
+
+  .entry__role-label {
+    display: block;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--accent, var(--red));
+    margin-bottom: 0.2rem;
+  }
+
+  .entry__meta {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .entry__metrics {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .entry__metric-value {
+    display: block;
+    font-weight: 700;
+    font-size: var(--step-2);
+    color: var(--accent, var(--ink));
+    line-height: 1;
+  }
+
+  .entry__metric-label {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-top: 0.4rem;
+  }
+
+  .entry__links {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .entry__links a {
+    font-size: var(--step--1);
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 0.1rem;
+  }
+  .entry__links a:hover { color: var(--accent, var(--red)); border-color: var(--accent, var(--red)); }
+
+  .entry__details {
+    margin-top: 1.25rem;
+  }
+
+  .entry__details summary {
+    cursor: pointer;
+    font-size: var(--step--1);
+    color: var(--accent, var(--red));
+    width: fit-content;
+  }
+
+  .entry__details summary:hover { text-decoration: underline; }
+
+  .entry__details p {
+    margin-top: 0.9rem;
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+
+  .entry__detail-tags {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.8rem;
+  }
+
+  .entry__detail-tags li {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .entry__detail-tags li::before {
+    content: '— ';
+    color: var(--line-strong);
+  }
+
+  /* Expandable "what's included" rows */
+  .entry__includes {
+    margin-top: 1.75rem;
+  }
+
+  .entry__includes-label {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+  }
+
+  .entry__includes-rows {
+    border-top: 1px solid var(--line);
+  }
+
+  .includes-row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .includes-row summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 0.25rem;
+  }
+
+  .includes-row summary::-webkit-details-marker { display: none; }
+
+  .includes-row__bar {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .includes-row__label {
+    font-weight: 700;
+    font-size: var(--step-0);
+    flex: 1;
+  }
+
+  .includes-row__count {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .includes-row__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    font-size: 0.9rem;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .includes-row[open] .includes-row__chevron {
+    transform: rotate(45deg);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .includes-row__items {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1.1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-left: 2px solid var(--accent);
+    margin-left: 0.25rem;
+  }
+
+  .includes-row__items li {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    padding-left: 0.75rem;
+  }
+
+  @media (max-width: 48rem) {
+    .entry {
+      grid-template-columns: 1fr;
+    }
+    .entry--reverse .entry__media {
+      order: 0;
+    }
+    .entry__num {
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: var(--step-0);
+    }
+  }
+</style>

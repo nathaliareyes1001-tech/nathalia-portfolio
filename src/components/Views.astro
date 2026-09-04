@@ -1,0 +1,45 @@
+---
+---
+
+<script>
+  function revealNow(panel: HTMLElement) {
+    panel.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+  }
+
+  function activateView(view: string, anchor?: string) {
+    document.querySelectorAll<HTMLElement>('[data-view-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.viewPanel !== view;
+    });
+    document.documentElement.setAttribute('data-view', view);
+
+    const shown = document.querySelector<HTMLElement>(`[data-view-panel="${view}"]`);
+    if (shown) revealNow(shown);
+
+    if (anchor) {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+
+  function init() {
+    const active = document.querySelector<HTMLElement>('[data-view-panel]:not([hidden])');
+    if (active) revealNow(active);
+    document.documentElement.setAttribute('data-view', active?.dataset.viewPanel ?? 'home');
+
+    document.querySelectorAll<HTMLElement>('[data-view-link]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const view = link.dataset.viewLink;
+        if (!view) return;
+        e.preventDefault();
+        activateView(view, link.dataset.anchor);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>
