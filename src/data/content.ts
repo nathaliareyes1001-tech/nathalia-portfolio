@@ -208,11 +208,11 @@ export const experience = {
     },
     {
       label: { es: 'Herramientas', en: 'Tools' } as Bi,
-      items: ['Google Analytics', 'Mailchimp', 'Notion', 'Asana', 'Excel', 'Canva', 'Adobe Illustrator', 'Photoshop', 'Meta Business Suite', 'LinkedIn Ads'],
+      items: ['Google Analytics', 'Mailchimp', 'Customer.io', 'Notion', 'Asana', 'Excel', 'Canva', 'Adobe Illustrator', 'Photoshop', 'Meta Business Suite', 'LinkedIn Ads'],
     },
     {
       label: { es: 'IA & Automatización', en: 'AI & Automation' } as Bi,
-      items: ['Claude', 'ChatGPT', { es: 'Prompt engineering', en: 'Prompt engineering' }, { es: 'Flujos de contenido asistidos por IA', en: 'AI-assisted content workflows' }],
+      items: ['Claude', 'ChatGPT', { es: 'Vibe coding', en: 'Vibe coding' }, { es: 'Prompt engineering', en: 'Prompt engineering' }, { es: 'Flujos de contenido asistidos por IA', en: 'AI-assisted content workflows' }],
     },
   ] as { label: Bi; items: (string | Bi)[] }[],
   languages: [
