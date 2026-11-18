@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "astro-dev",
-      "runtimeExecutable": "/Users/nathaliareyes/Desktop/nathalia-portfolio/.claude/dev-server.sh",
+      "runtimeExecutable": "/Users/nathaliareyes/Documents/PROYECTOS/nathalia-portfolio/.claude/dev-server.sh",
       "runtimeArgs": [],
       "port": 4321
     }

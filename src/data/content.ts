@@ -240,6 +240,7 @@ export type Project = {
   detail?: Bi;
   detailTags?: Bi[];
   links?: { label: string; href: string }[];
+  press?: { outlet: string; headline: string; href: string }[];
   includes?: IncludeRow[];
 };
 
@@ -391,6 +392,58 @@ export const work: WorkGroup[] = [
     ],
   },
   {
+    id: 'pr',
+    title: { es: 'PR', en: 'PR' },
+    description: {
+      es: 'Relaciones con medios de negocio internacionales y posicionamiento del CEO como voz de referencia',
+      en: 'Media relations with international business outlets and CEO thought-leadership positioning',
+    },
+    accent: 'red',
+    projects: [
+      {
+        category: { es: 'Dialectica', en: 'Dialectica' },
+        tag: { es: 'PR & Relaciones con Medios', en: 'PR & Media Relations' },
+        title: 'Media Relations & Thought Leadership',
+        summary: {
+          es: 'La estrategia de PR de Dialectica busca posicionar a la marca y a su CEO como voces de referencia en medios de negocio Tier 1. Es un programa continuo de pitching, relación con periodistas y producción de contenido de opinión; los artículos abajo son solo dos ejemplos recientes de ese trabajo.',
+          en: "Dialectica's PR strategy aims to position the brand and its CEO as reference voices in Tier 1 business media. It's an ongoing program of pitching, journalist relationships, and op-ed production — the articles below are just two recent examples of that work.",
+        },
+        role: {
+          es: 'Gestiono las relaciones con medios de principio a fin: hago pitching a periodistas de Financial Times, Forbes y Business Reporter, coordino los artículos de opinión del CEO con legal y comunicaciones, y convierto el conocimiento de expertos internos en piezas de thought leadership publicables.',
+          en: "I manage media relations end to end: I pitch journalists at Financial Times, Forbes, and Business Reporter, coordinate the CEO's op-eds with legal and comms, and turn in-house expert knowledge into publishable thought leadership pieces.",
+        },
+        meta: { es: 'Financial Times · Forbes · Business Reporter', en: 'Financial Times · Forbes · Business Reporter' },
+        press: [
+          { outlet: 'Forbes', headline: 'When AI Agrees With Itself, Leaders Lose Their Edge', href: 'https://www.forbes.com/sites/garydrenik/2026/09/10/when-ai-agrees-with-itself-leaders-lose-their-edge/' },
+          { outlet: 'Business Reporter', headline: 'The Weaknesses of Traditional Research', href: 'https://www.business-reporter.co.uk/technology/the-weaknesses-of-traditional-research' },
+        ],
+        links: [
+          { label: 'Supply Chain Risk: Strait of Hormuz', href: 'https://www.dialectica.io/blog/why-supply-chain-risk-management-is-shifting-toward-digital-safety-and-global-tracking' },
+        ],
+        includes: [
+          {
+            label: { es: 'Pitching', en: 'Pitching' },
+            accent: 'red',
+            items: [
+              { es: 'Pitching a Financial Times, Forbes y Business Reporter', en: 'Pitching to Financial Times, Forbes, and Business Reporter' },
+              { es: 'Construcción de relaciones con periodistas Tier 1', en: 'Building relationships with Tier 1 journalists' },
+              { es: 'Identificación de ángulos noticiosos con criterio de negocio', en: 'Spotting newsworthy angles with a business lens' },
+            ],
+          },
+          {
+            label: { es: 'Producción', en: 'Production' },
+            accent: 'ink',
+            items: [
+              { es: 'Coordinación de op-eds con el CEO', en: 'Op-ed coordination with the CEO' },
+              { es: 'Piezas de thought leadership con expertos internos', en: 'Thought leadership pieces with in-house experts' },
+              { es: 'Alineación con legal y comunicaciones', en: 'Alignment with legal and comms' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'community-brand',
     title: { es: 'Construcción de Comunidad y Marca', en: 'Community & Brand Building' },
     description: { es: 'Creación de marca, comunidades y audiencias propias desde cero', en: 'Building brand, community, and owned audiences from zero' },
@@ -509,7 +562,7 @@ export const work: WorkGroup[] = [
   {
     id: 'content-seo',
     title: { es: 'Estrategia de Contenido y SEO', en: 'Content Strategy & SEO' },
-    description: { es: 'Contenido editorial, posicionamiento orgánico y relaciones con medios', en: 'Editorial content, organic search, and media relations' },
+    description: { es: 'Contenido editorial y posicionamiento orgánico', en: 'Editorial content and organic search' },
     accent: 'ink',
     projects: [
       {
@@ -552,35 +605,6 @@ export const work: WorkGroup[] = [
               { es: 'Coordinación con expertos internos', en: 'Coordination with in-house experts' },
               { es: 'Edición y estructura de artículos', en: 'Article editing and structure' },
               { es: 'Seguimiento de posicionamiento orgánico', en: 'Organic search tracking' },
-            ],
-          },
-        ],
-      },
-      {
-        category: { es: 'Dialectica', en: 'Dialectica' },
-        tag: { es: 'PR & Relaciones con Medios', en: 'PR & Media Relations' },
-        title: 'Press & Expert Articles',
-        summary: {
-          es: 'La estrategia de PR de Dialectica busca posicionar a la marca y a su CEO como voces de referencia en medios de negocio Tier 1, a través de artículos de opinión y piezas de thought leadership con expertos internos.',
-          en: 'Dialectica\'s PR strategy aims to position the brand and its CEO as reference voices in Tier 1 business media, through op-eds and thought leadership pieces with in-house experts.',
-        },
-        role: {
-          es: 'Gestioné las relaciones con medios: hice pitching a periodistas de Financial Times, Forbes y Business Reporter, y coordiné de principio a fin los artículos de opinión del CEO y las piezas de thought leadership con expertos.',
-          en: 'I managed media relations: pitched journalists at Financial Times, Forbes, and Business Reporter, and coordinated the CEO\'s op-eds and expert thought leadership pieces from start to finish.',
-        },
-        meta: { es: 'Financial Times · Forbes · Business Reporter', en: 'Financial Times · Forbes · Business Reporter' },
-        links: [
-          { label: 'The Weaknesses of Traditional Research (Business Reporter)', href: 'https://www.business-reporter.co.uk/technology/the-weaknesses-of-traditional-research' },
-          { label: 'Supply Chain Risk: Strait of Hormuz', href: 'https://www.dialectica.io/blog/why-supply-chain-risk-management-is-shifting-toward-digital-safety-and-global-tracking' },
-        ],
-        includes: [
-          {
-            label: { es: 'PR', en: 'PR' },
-            accent: 'red',
-            items: [
-              { es: 'Pitching a Financial Times, Forbes y Business Reporter', en: 'Pitching to Financial Times, Forbes, and Business Reporter' },
-              { es: 'Coordinación de op-eds con el CEO', en: 'Op-ed coordination with the CEO' },
-              { es: 'Piezas de thought leadership con expertos', en: 'Thought leadership pieces with experts' },
             ],
           },
         ],
@@ -650,6 +674,7 @@ export const misc = {
   projectsEyebrow: { es: 'Proyectos', en: 'Projects' } as Bi,
   seeDetails: { es: 'Ver detalles', en: 'See details' } as Bi,
   whatItIncluded: { es: 'Qué incluyó', en: 'What it included' } as Bi,
+  recentCoverage: { es: 'Algunos ejemplos', en: 'A few examples' } as Bi,
   skillsHeading: { es: 'Habilidades y herramientas', en: 'Skills & tools' } as Bi,
   languagesHeading: { es: 'Idiomas', en: 'Languages' } as Bi,
   educationHeading: { es: 'Educación', en: 'Education' } as Bi,

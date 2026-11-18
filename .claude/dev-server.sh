@@ -1,5 +1,3 @@
 #!/bin/bash
-export NVM_DIR="$HOME/.nvm"
-export PATH="$NVM_DIR/versions/node/v24.20.0/bin:$PATH"
-cd "$(dirname "$0")/.."
+cd "/Users/nathaliareyes/Documents/PROYECTOS/nathalia-portfolio" || exit 1
 exec npm run dev
