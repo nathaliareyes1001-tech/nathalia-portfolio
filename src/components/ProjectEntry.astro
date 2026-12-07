@@ -73,10 +73,6 @@ const reverse = index % 2 === 1;
       </div>
     )}
 
-    {project.highlights && (
-      <LinkedInCarousel items={project.highlights} heading={misc.highlightsHeading} />
-    )}
-
     {project.links && (
       <ul class="entry__links">
         {project.links.map((l) => (
@@ -142,6 +138,12 @@ const reverse = index % 2 === 1;
       </div>
     )}
   </div>
+
+  {project.highlights && (
+    <div class="entry__highlights-full">
+      <LinkedInCarousel items={project.highlights} heading={misc.highlightsHeading} />
+    </div>
+  )}
 </article>
 
 <style>
@@ -152,6 +154,11 @@ const reverse = index % 2 === 1;
     align-items: start;
     padding-block: clamp(3rem, 7vw, 5rem);
     border-top: 1px solid var(--line);
+  }
+
+  .entry__highlights-full {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
   }
 
   .entry[hidden] {
