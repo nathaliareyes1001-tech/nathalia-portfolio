@@ -241,6 +241,8 @@ export type Project = {
   detailTags?: Bi[];
   links?: { label: string; href: string }[];
   press?: { outlet: string; headline: string; href: string }[];
+  highlights?: { badge: Bi; title: Bi; date: string; href: string; secondaryHref?: string; secondaryLabel?: Bi }[];
+  archive?: { label: Bi; accent: Accent; entries: { label: string; date: string; href: string }[] };
   includes?: IncludeRow[];
 };
 
@@ -418,6 +420,7 @@ export const work: WorkGroup[] = [
           { outlet: 'Business Reporter', headline: 'The Weaknesses of Traditional Research', href: 'https://www.business-reporter.co.uk/technology/the-weaknesses-of-traditional-research' },
         ],
         links: [
+          { label: 'Ver post en LinkedIn (Forbes) ↗', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7506000908900761600' },
           { label: 'Supply Chain Risk: Strait of Hormuz', href: 'https://www.dialectica.io/blog/why-supply-chain-risk-management-is-shifting-toward-digital-safety-and-global-tracking' },
         ],
         includes: [
@@ -481,6 +484,56 @@ export const work: WorkGroup[] = [
           { value: '47.37%', label: { es: 'Engagement promedio en carruseles de eventos', en: 'Average engagement on event carousels' } },
           { value: '+200%', label: { es: 'Crecimiento en comentarios mes a mes', en: 'Month-over-month comment growth' } },
         ],
+        highlights: [
+          {
+            badge: { es: 'Mejor alcance', en: 'Best reach' },
+            title: { es: 'Bienvenida a Scott Donahue', en: 'Scott Donahue welcome' },
+            date: '28 Jul',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7487880808641351680/',
+          },
+          {
+            badge: { es: 'Mejores reacciones', en: 'Best reactions' },
+            title: { es: 'Bienvenida a Susan Holliday', en: 'Susan Holliday welcome' },
+            date: '13 Ago',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7493652677461975041/',
+          },
+          {
+            badge: { es: 'Más comentarios', en: 'Most comments' },
+            title: { es: 'Bienvenida a Jazz Singh', en: 'Jazz Singh welcome' },
+            date: '6 Ago',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7491100823679217666/',
+          },
+          {
+            badge: { es: 'Mejor bienvenida', en: 'Best welcome overall' },
+            title: { es: 'Bienvenida a Qaiser Noor', en: 'Qaiser Noor welcome' },
+            date: '16 Sep',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7506013290008076288/',
+          },
+          {
+            badge: { es: 'Más clics', en: 'Most clicks' },
+            title: { es: 'Sesión: agentes autónomos y responsabilidad de IA', en: 'Autonomous agents & AI liability session' },
+            date: '29 Sep',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7510715202426990592/',
+          },
+          {
+            badge: { es: 'Más clics', en: 'Most clicks' },
+            title: { es: 'Spotlight: seguridad en carga de vehículos eléctricos', en: 'EV charging security spotlight' },
+            date: '24 Sep',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7508894260344229889/',
+          },
+          {
+            badge: { es: 'Más clics', en: 'Most clicks' },
+            title: { es: 'Spotlight: centros de datos espaciales', en: 'Space data centres spotlight' },
+            date: '28 Sep',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7510341386244812800/',
+          },
+          {
+            badge: { es: 'Más clics', en: 'Most clicks' },
+            title: { es: 'Sesión: sinergias en M&A', en: 'M&A synergy session' },
+            date: '22 Sep',
+            href: 'https://www.linkedin.com/feed/update/urn:li:activity:7508163578869514241/',
+          },
+        ],
         includes: [
           {
             label: { es: 'Marca', en: 'Brand' },
@@ -528,10 +581,47 @@ export const work: WorkGroup[] = [
         links: [{ label: 'Ver newsletter ↗', href: 'https://www.linkedin.com/newsletters/the-dialogue-by-dialectica-7440074747318648832/' }],
         metrics: [
           { value: '27.9K', label: { es: 'Suscriptores totales', en: 'Total subscribers' } },
-          { value: '45.3K', label: { es: 'Lecturas totales acumuladas (7 ediciones)', en: 'Total cumulative reads (7 issues)' } },
+          { value: '45.3K', label: { es: 'Lecturas totales acumuladas (13 ediciones)', en: 'Total cumulative reads (13 issues)' } },
           { value: '29.3%', label: { es: 'Tasa promedio de apertura (email)', en: 'Average open rate (email)' } },
           { value: '8,481', label: { es: 'Récord histórico de lecturas en una edición (agosto)', en: 'All-time high reads in one issue (August)' } },
         ],
+        highlights: [
+          {
+            badge: { es: 'Edición destacada', en: 'Featured issue' },
+            title: { es: 'Jonathan Valladares — IA agéntica: ¿un chatbot más inteligente tomando decisiones de C-suite?', en: 'Jonathan Valladares — Agentic AI: a smarter chatbot making C-suite decisions?' },
+            date: '14 Oct',
+            href: 'https://www.linkedin.com/pulse/agentic-ai-smarter-chatbot-c-suite-making-decisions-umoze/',
+            secondaryHref: 'https://www.linkedin.com/feed/update/urn:li:activity:7516131988395716608/',
+            secondaryLabel: { es: 'Ver la edición ↗', en: 'View the issue ↗' },
+          },
+          {
+            badge: { es: 'Edición destacada', en: 'Featured issue' },
+            title: { es: 'Rémi Goget — Por qué los proyectos de IA industrial se estancan antes de llegar a producción', en: 'Rémi Goget — Why industrial AI projects stall before the model ever reaches production' },
+            date: '11 Ago',
+            href: 'https://www.linkedin.com/pulse/why-industrial-ai-projects-stall-before-model-ever-nfaue/',
+            secondaryHref: 'https://www.linkedin.com/feed/update/urn:li:activity:7492905185074147328/',
+            secondaryLabel: { es: 'Ver la edición ↗', en: 'View the issue ↗' },
+          },
+        ],
+        archive: {
+          label: { es: 'Todas las ediciones', en: 'All issues' },
+          accent: 'green',
+          entries: [
+            { label: 'Robert Flores (lanzamiento)', date: 'Mar', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7442933481258676224/' },
+            { label: 'Ray Asuncion, governance', date: 'Abr', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7449803917355499520/' },
+            { label: 'Germán Torres', date: 'May', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7460675640363646976/' },
+            { label: "Joao d'Almeida", date: '9 Jun', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7470101146330800128/' },
+            { label: 'Atanu Dasgupta', date: '23 Jun', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7475182140150874117/' },
+            { label: 'Eric Charran', date: '14 Jul', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7482792289359204353/' },
+            { label: 'Rémi Goget, Industrial AI', date: '11 Ago', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7492905185074147328/' },
+            { label: 'Álvaro Viguera', date: '9 Sep', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7503455942093565952/' },
+            { label: 'Ulisses Alem', date: '24 Sep', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7508888242243694592/' },
+            { label: 'Jonathan Valladares', date: '14 Oct', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7516131988395716608/' },
+            { label: 'Fabrice Le Parc', date: '28 Oct', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7521197872378212352/' },
+            { label: 'Nicolas Passaquin', date: '11 Nov', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7526286408190345216/' },
+            { label: 'Kimberly Johnston', date: '30 Nov', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7533168184162435072/' },
+          ],
+        },
         detail: {
           es: 'The Dialogue dejó de depender del feed orgánico de LinkedIn para convertirse en una plataforma de distribución propia: el canal de email escaló hasta 20,408 envíos por edición manteniendo una tasa de apertura constante de 28–30%. La audiencia se expandió más allá de las sedes internas (Grecia y Bogotá cayeron a menos de 2.2%), logrando penetración en hubs estratégicos de tecnología y estrategia corporativa en EE. UU., Europa y APAC.',
           en: 'The Dialogue moved past dependence on LinkedIn’s organic feed to become an owned distribution platform: the email channel scaled to 20,408 sends per issue while holding a steady 28–30% open rate. The audience expanded beyond internal offices (Greece and Bogotá fell below 2.2%), reaching strategic tech and corporate-strategy hubs across the US, Europe, and APAC.',
@@ -675,6 +765,7 @@ export const misc = {
   seeDetails: { es: 'Ver detalles', en: 'See details' } as Bi,
   whatItIncluded: { es: 'Qué incluyó', en: 'What it included' } as Bi,
   recentCoverage: { es: 'Algunos ejemplos', en: 'A few examples' } as Bi,
+  highlightsHeading: { es: 'Lo más destacado', en: 'Highlights' } as Bi,
   skillsHeading: { es: 'Habilidades y herramientas', en: 'Skills & tools' } as Bi,
   languagesHeading: { es: 'Idiomas', en: 'Languages' } as Bi,
   educationHeading: { es: 'Educación', en: 'Education' } as Bi,
