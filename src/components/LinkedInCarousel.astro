@@ -134,9 +134,9 @@ function getEmbedSrc(url: string): string | null {
   }
 
   .embed-slide {
-    flex: 0 0 auto;
+    flex: 0 0 100%;
     scroll-snap-align: start;
-    width: clamp(260px, 80vw, 320px);
+    width: 100%;
     display: flex;
     flex-direction: column;
   }
@@ -207,11 +207,5 @@ function getEmbedSrc(url: string): string | null {
   .embed-slide__cta:hover {
     color: var(--accent, var(--red));
     border-color: var(--accent, var(--red));
-  }
-
-  @media (max-width: 30rem) {
-    .embed-slide {
-      width: 82vw;
-    }
   }
 </style>
